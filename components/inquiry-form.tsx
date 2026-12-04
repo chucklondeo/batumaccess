@@ -10,7 +10,11 @@ export function InquiryForm({
 }) {
   const form = copy.form;
   return (
-    <form action={`https://formsubmit.co/${contact.email}`} className="glass-card grid gap-4 rounded-3xl p-6 sm:p-8 md:grid-cols-2" method="POST">
+    <form
+      // WebMCP declarative tool: lets in-browser agents fill and submit this form
+      toolname="submit_inquiry_form"
+      tooldescription="Send a project inquiry to Batum Technology sales: name, email, company, country, product of interest and project requirements."
+      action={`https://formsubmit.co/${contact.email}`} className="glass-card grid gap-4 rounded-3xl p-6 sm:p-8 md:grid-cols-2" method="POST">
       <input name="_subject" type="hidden" value={`Batum Technology website inquiry (${locale})`} />
       <input name="_template" type="hidden" value="table" />
       <input name="_captcha" type="hidden" value="false" />

@@ -11,6 +11,7 @@ const contentTypes = {
   ".ico": "image/x-icon",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
@@ -20,7 +21,12 @@ const contentTypes = {
 
 createServer((request, response) => {
   const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
-  const filePath = resolveFile(decodeURIComponent(url.pathname));
+  const wantsMarkdown = /text\/markdown/i.test(request.headers.accept || "");
+  const pathname = decodeURIComponent(url.pathname);
+  // Agents that send Accept: text/markdown get the Markdown version of the home page.
+  const filePath = wantsMarkdown && (pathname === "/" || pathname === "/index.html")
+    ? resolveFile("/index.md")
+    : resolveFile(pathname);
 
   if (!filePath) {
     response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
@@ -29,10 +35,15 @@ createServer((request, response) => {
   }
 
   const ext = extname(filePath);
-  response.writeHead(200, {
+  const headers = {
     "Content-Type": contentTypes[ext] || "application/octet-stream",
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=31536000, immutable"
-  });
+    "Cache-Control": ext === ".html" || ext === ".md" || ext === ".txt" ? "no-cache" : "public, max-age=31536000, immutable"
+  };
+  if (ext === ".html" || ext === ".md") {
+    headers.Vary = "Accept";
+    headers.Link = '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"';
+  }
+  response.writeHead(200, headers);
   createReadStream(filePath).pipe(response);
 }).listen(port, () => {
   console.log(`Static Batum site running on port ${port}`);
@@ -48,7 +59,7 @@ function resolveFile(pathname) {
     join(root, safePath),
     join(root, safePath, "index.html"),
     join(root, `${safePath}.html`),
-    join(root, "index.html")
+    ...(extname(safePath) ? [] : [join(root, "index.html")])
   ];
 
   for (const candidate of candidates) {

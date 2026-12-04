@@ -52,6 +52,11 @@ export function hreflangAlternates(slug?: PageSlug): Record<string, string> {
   return entries;
 }
 
+/** canonical + hreflang alternates for a page, so every page declares its own canonical URL */
+export function pageAlternates(locale: LocaleKey, slug?: PageSlug) {
+  return { canonical: localePath(locale, slug), languages: hreflangAlternates(slug) };
+}
+
 export const pageSlugs: PageSlug[] = ["solutions", "products", "cases", "software", "about", "contact", "faq", "seo-hub"];
 
 export const iconMap = {

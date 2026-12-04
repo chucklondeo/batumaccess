@@ -1,25 +1,21 @@
 import type { Metadata } from "next";
 import { LandingPage } from "@/components/landing-page";
-import { organizationJsonLd, websiteJsonLd } from "@/data/seo";
-import { hreflangAlternates } from "@/data/site";
+import { faqJsonLd, organizationJsonLd, productListJsonLd, servicesJsonLd, websiteJsonLd } from "@/data/seo";
+import { pageAlternates } from "@/data/site";
 
 export const metadata: Metadata = {
-  alternates: { languages: hreflangAlternates() }
+  alternates: pageAlternates("en")
 };
+
+const jsonLdBlocks = [organizationJsonLd, websiteJsonLd, productListJsonLd, servicesJsonLd, faqJsonLd];
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
+      {jsonLdBlocks.map((block, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }} />
+      ))}
       <LandingPage />
     </>
   );
 }
-

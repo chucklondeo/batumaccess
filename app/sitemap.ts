@@ -9,8 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pageSlugs.map((slug) => localePath(locale.key, slug))
   ]);
 
-  return publicRoutes.map((route) => ({
-    url: `${baseUrl}${route === "/" ? "" : route.replace(/\/$/, "")}`,
+  const extraRoutes = ["/pricing/", "/terms/"];
+
+  return [...publicRoutes, ...extraRoutes].map((route) => ({
+    // keep the trailing slash so sitemap URLs match the canonical tags (next.config trailingSlash: true)
+    url: `${baseUrl}${route}`,
     lastModified: now,
     changeFrequency: route.includes("seo-hub") ? "daily" : "weekly",
     priority: route === "/" ? 1 : route.includes("products") ? 0.9 : 0.75
