@@ -60,9 +60,6 @@ export function SiteShell({ locale, children }: { locale: LocaleKey; children: R
             <Link className="text-sm text-steel hover:text-white" href="/pricing/">
               Pricing
             </Link>
-            <Link className="text-sm text-water hover:text-white" href="/admin/">
-              {copy.nav.admin}
-            </Link>
           </nav>
 
           <LanguageLinks locale={locale} />
