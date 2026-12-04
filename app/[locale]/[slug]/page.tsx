@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageView } from "@/components/site-shell";
-import { hreflangAlternates, LocaleKey, locales, messages, pageSlugs, PageSlug } from "@/data/site";
+import { pageAlternates, LocaleKey, locales, messages, pageSlugs, PageSlug } from "@/data/site";
 
 export function generateStaticParams() {
   return locales
@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { locale: LocaleKey; slug
   return {
     title: section.title,
     description: section.body,
-    alternates: { languages: hreflangAlternates(params.slug as PageSlug) }
+    alternates: pageAlternates(params.locale, params.slug as PageSlug)
   };
 }
 

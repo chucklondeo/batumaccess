@@ -1,0 +1,10 @@
+# robots.txt for batumaccess.com
+# Content-Signal (https://contentsignals.org): search engines and AI assistants may
+# index and quote this site in answers; the content may not be used to train AI models.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://batumaccess.com/sitemap.xml

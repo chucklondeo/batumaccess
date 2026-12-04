@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageView } from "@/components/site-shell";
-import { hreflangAlternates } from "@/data/site";
+import { pageAlternates } from "@/data/site";
 
-export const metadata: Metadata = { alternates: { languages: hreflangAlternates("contact") } };
+export const metadata: Metadata = { alternates: pageAlternates("en", "contact") };
 
 export default function Page() { return <PageView locale="en" slug="contact" />; }
